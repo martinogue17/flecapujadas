@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Fleca Pujadas — Eina de preus</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--wheat:#F5EFE0;--crust:#2B1F0E;--ink:#1A1410;--mid:#7A6A55;--pale:#FAF7F2;--line:rgba(43,31,14,0.12);--green:#2D6A4F;--red:#B83232;--r:10px}
+    body{font-family:'Inter',sans-serif;background:var(--pale);color:var(--ink);min-height:100vh}
+    header{position:sticky;top:0;z-index:100;background:var(--pale);border-bottom:1px solid var(--line);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-sep{width:1px;height:24px;background:var(--line)}
+    .brand-tag{font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--mid);text-transform:uppercase}
+    .hg{font-size:11px;color:var(--mid);letter-spacing:.06em}
+    .hero{padding:52px 2rem 36px;max-width:680px;margin:0 auto;text-align:center}
+    .eyebrow{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);border:1px solid var(--line);border-radius:100px;padding:5px 16px;margin-bottom:18px}
+    .hero h1{font-family:'DM Serif Display',serif;font-size:clamp(30px,5vw,48px);color:var(--crust);line-height:1.1;letter-spacing:-.02em;margin-bottom:14px}
+    .hero p{font-size:15px;line-height:1.7;color:var(--mid);max-width:400px;margin:0 auto}
+    .div{width:40px;height:1px;background:var(--line);margin:36px auto}
+    .wrap{max-width:680px;margin:0 auto;padding:0 1.5rem 72px}
+    .steps{display:flex;flex-direction:column;gap:14px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+    .ch{display:flex;align-items:center;gap:12px;padding:15px 22px;border-bottom:1px solid var(--line);background:var(--wheat)}
+    .cn{width:24px;height:24px;border-radius:50%;background:var(--crust);color:var(--wheat);font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .cl{font-size:13px;font-weight:500;color:var(--crust)}
+    .cb{padding:18px 22px}
+    .dz{border:1.5px dashed rgba(43,31,14,.2);border-radius:var(--r);padding:28px 20px;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
+    .dz:hover,.dz.over{background:var(--wheat);border-color:var(--crust)}
+    .dz svg{color:var(--mid);margin-bottom:9px;display:block;margin-left:auto;margin-right:auto}
+    .dt{font-size:14px;font-weight:500;color:var(--crust);margin-bottom:3px}
+    .ds{font-size:12px;color:var(--mid)}
+    .thumb{max-height:64px;max-width:100%;border-radius:6px;margin-top:10px;object-fit:contain;display:none}
+    .sr{display:flex;align-items:center;gap:14px}
+    .sr label{font-size:14px;color:var(--ink);white-space:nowrap}
+    .sr input[type=range]{flex:1;accent-color:var(--crust);cursor:pointer}
+    .sv{font-family:'DM Serif Display',serif;font-size:24px;color:var(--crust);min-width:56px;text-align:right}
+    .bp{width:100%;background:var(--crust);color:var(--wheat);border:none;border-radius:var(--r);padding:14px 24px;font-family:'Inter',sans-serif;font-size:15px;font-weight:500;cursor:pointer;transition:opacity .15s}
+    .bp:hover:not(:disabled){opacity:.88}
+    .bp:disabled{opacity:.35;cursor:not-allowed}
+    .sb{margin-top:11px;padding:10px 15px;border-radius:8px;font-size:13px;display:none}
+    .sb.v{display:block}
+    .sb.i{background:var(--wheat);color:var(--crust)}
+    .sb.e{background:#FDECEA;color:var(--red)}
+    .sb.ok{background:#EAF4EE;color:var(--green)}
+    .rb{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);background:#eee;min-height:140px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .rp{text-align:center;color:var(--mid);font-size:13px;padding:2rem}
+    .rp svg{display:block;margin:0 auto 8px}
+    .rb canvas{max-width:100%;display:block}
+    .bd{display:none;margin-top:9px;width:100%;background:var(--green);color:#fff;border:none;border-radius:var(--r);padding:12px 24px;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;cursor:pointer;text-align:center;text-decoration:none;transition:opacity .15s}
+    .bd:hover{opacity:.88}
+    .bd.v{display:block}
+    footer{border-top:1px solid var(--line);padding:22px 2rem;text-align:center;font-size:12px;color:var(--mid)}
+    footer strong{color:var(--crust);font-weight:500}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="108" height="33" viewBox="0 0 108 33" fill="none" aria-label="Fleca Pujadas">
+      <line x1="13" y1="29" x2="13" y2="5" stroke="#2B1F0E" stroke-width="1.2" stroke-linecap="round"/>
+      <ellipse cx="9.8" cy="22" rx="3.5" ry="1.95" transform="rotate(-30 9.8 22)" fill="#2B1F0E" opacity=".85"/>
+      <ellipse cx="9.5" cy="16.5" rx="3.5" ry="1.95" transform="rotate(-28 9.5 16.5)" fill="#2B1F0E" opacity=".70"/>
+      <ellipse cx="9.8" cy="11.5" rx="2.9" ry="1.65" transform="rotate(-25 9.8 11.5)" fill="#2B1F0E" opacity=".52"/>
+      <ellipse cx="16.2" cy="22" rx="3.5" ry="1.95" transform="rotate(30 16.2 22)" fill="#2B1F0E" opacity=".85"/>
+      <ellipse cx="16.5" cy="16.5" rx="3.5" ry="1.95" transform="rotate(28 16.5 16.5)" fill="#2B1F0E" opacity=".70"/>
+      <ellipse cx="16.2" cy="11.5" rx="2.9" ry="1.65" transform="rotate(25 16.2 11.5)" fill="#2B1F0E" opacity=".52"/>
+      <ellipse cx="13" cy="5.8" rx="1.75" ry="2.5" fill="#2B1F0E" opacity=".44"/>
+      <line x1="25" y1="3.5" x2="25" y2="31" stroke="#2B1F0E" stroke-width=".5" opacity=".18"/>
+      <text x="29" y="15.5" font-family="Georgia,serif" font-size="11" fill="#2B1F0E">Fleca</text>
+      <text x="29" y="28" font-family="Georgia,serif" font-size="11" fill="#2B1F0E">Pujadas</text>
+    </svg>
+    <div class="brand-sep"></div>
+    <span class="brand-tag">Eina interna</span>
+  </div>
+  <span class="hg">Directes de la llotja · Preus</span>
+</header>
+
+<section class="hero">
+  <span class="eyebrow">Eina de modificació</span>
+  <h1>Actualitza els<br>preus del catàleg</h1>
+  <p>Puja la imatge, indica el % de marge i descarrega el catàleg actualitzat.</p>
+</section>
+<div class="div"></div>
+
+<div class="wrap"><div class="steps">
+  <div class="card">
+    <div class="ch"><div class="cn">1</div><span class="cl">Imatge del catàleg</span></div>
+    <div class="cb">
+      <div class="dz" id="dz">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+        <div class="dt">Arrossega la imatge aquí o fes clic</div>
+        <div class="ds">JPG, PNG — màx. 10 MB</div>
+        <img id="thumb" class="thumb"/>
+      </div>
+      <input type="file" id="mf" accept="image/*" style="display:none"/>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="cn">2</div><span class="cl">Marge addicional sobre els preus</span></div>
+    <div class="cb">
+      <div class="sr">
+        <label>Percentatge d'increment</label>
+        <input type="range" id="sl" min="1" max="50" value="20" step="1"/>
+        <span class="sv" id="sv">+20%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="cn">3</div><span class="cl">Processar i descarregar</span></div>
+    <div class="cb">
+      <button class="bp" id="pb" disabled>Aplicar marge i descarregar</button>
+      <div class="sb" id="sb"></div>
+      <div class="rb" id="rb">
+        <div class="rp">
+          <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z"/></svg>
+          La imatge modificada apareixerà aquí
+        </div>
+      </div>
+      <a class="bd" id="dl">Descarregar imatge</a>
+    </div>
+  </div>
+</div></div>
+<footer><strong>Fleca Pujadas</strong> &nbsp;·&nbsp; Eina d'ús intern</footer>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   CONFIG — imatge base 635×918 px
+   Cada entrada: [x_dreta, y_baseline, valor_original, x_cover_esquerra]
+   El preu s'escriu alineat a la dreta de x_dreta.
+   La cobertura va de x_cover_esquerra fins a x_dreta+2.
+══════════════════════════════════════════════════════════ */
+const BASE_W = 635, BASE_H = 918;
+const FONT_PX = 9;
+const TEXT = "#3b4f55";
+const ESP  = "#003250";
+
+// [x_right, y_base, orig_val, x_cover_left]
+const PRICES = [
+  [592, 104, 21.90, 522],   // Galera m
+  [155, 260, 51.00, 118],   // Escamarlà Gran
+  [155, 277, 42.00, 118],   // Escamarlà Mitjà
+  [155, 313, 22.50, 105],   // Escamarlà "Grillo"
+  [335, 277, 66.00, 264],   // Gamba Mitjana
+  [349, 311, 36.90, 307],   // Gamba Petita
+  [596, 248, 15.50, 554],   // Pop blanc Roquer 2/3
+  [305, 462, 20.60, 256],   // Sèpia de tresmall
+  [453, 474,  9.00, 404],   // Maire extra
+  [596, 474, 20.90, 552],   // Llobarro Roses
+  [460, 645, 44.00, 410],   // Llenguado 200/300
+  [590, 641, 46.00, 548],   // Rèmol 800/700
+  [153, 813, 15.90, 111],   // Rap 1/2
+  [308, 811, 19.50, 257],   // Lluç Bou pp
+  [308, 830, 17.00, 265],   // Lluç Llucet p
+  [308, 847, 15.00, 265],   // Lluç Llucet m
+  [443, 793,  6.90, 400],   // Sopa
+];
+
+// [y_base, orig_val, y_cover_top, y_cover_bot, bg_color]
+const ESPECIALS = [
+  [797, 17.90, 787, 801, "#93c7e4"],  // Gall 500/700
+  [827, 42.00, 816, 831, "#98cdea"],  // Llobarro 1/2
+  [857, 35.00, 845, 862, "#9ad0ed"],  // Lluç Bou 700/800
+  [888,  3.50, 877, 892, "#99ceeb"],  // Sorell
+];
+const ESP_X_RIGHT = 586;
+
+// Tires blaves a eliminar: [y0, y1, x0, x1]
+const BLUE_STRIPES = [
+  [ 87, 104,  33, 600],
+  [232, 242,  33, 600],
+  [286, 297,  33, 445],
+  [445, 457,  33, 545],
+  [615, 628,  33, 500],
+];
+
+function fmt(val){ return val.toFixed(2).replace('.', ',') + '€/kg'; }
+
+/* ── UI ── */
+let imgData = null;
+const dz=document.getElementById('dz'), mf=document.getElementById('mf'),
+      th=document.getElementById('thumb'), sl=document.getElementById('sl'),
+      sv=document.getElementById('sv'), pb=document.getElementById('pb'),
+      sb=document.getElementById('sb'), rb=document.getElementById('rb'),
+      dl=document.getElementById('dl');
+
+sl.oninput = () => sv.textContent = '+'+sl.value+'%';
+dz.onclick  = () => mf.click();
+mf.onchange = e => load(e.target.files[0]);
+dz.ondragover  = e => { e.preventDefault(); dz.classList.add('over'); };
+dz.ondragleave = () => dz.classList.remove('over');
+dz.ondrop = e => { e.preventDefault(); dz.classList.remove('over'); if(e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); };
+
+function load(file){
+  const r=new FileReader();
+  r.onload=ev=>{ imgData=ev.target.result; th.src=imgData; th.style.display='block'; pb.disabled=false; };
+  r.readAsDataURL(file);
+}
+function setStatus(m,t){ sb.textContent=m; sb.className='sb v '+t; }
+
+/* ══ PROCESSAMENT ══ */
+pb.onclick = () => {
+  if(!imgData) return;
+  pb.disabled=true; dl.className='bd';
+  setStatus('Processant…','i');
+
+  const margin = parseInt(sl.value)/100;
+  const img = new Image();
+
+  img.onload = () => {
+    const W=img.naturalWidth, H=img.naturalHeight;
+    const cv=document.createElement('canvas');
+    cv.width=W; cv.height=H;
+    const ctx=cv.getContext('2d');
+    ctx.drawImage(img,0,0);
+
+    const sx=W/BASE_W, sy=H/BASE_H;
+    const fs=Math.max(7, Math.round(FONT_PX*sy));
+
+    /* ── 1. ELIMINAR TIRES BLAVES ── */
+    for(const [y0,y1,x0,x1] of BLUE_STRIPES){
+      const rx0=Math.round(x0*sx), ry0=Math.round(y0*sy);
+      const rw=Math.round((x1-x0)*sx), rh=Math.round((y1-y0)*sy);
+      if(rw<=0||rh<=0) continue;
+      const id=ctx.getImageData(rx0,ry0,rw,rh);
+      const d=id.data;
+      for(let i=0;i<d.length;i+=4){
+        if(d[i]>185&&d[i+1]>200&&d[i+2]>220&&d[i+2]-d[i]>25){
+          d[i]=255;d[i+1]=255;d[i+2]=255;
+        }
+      }
+      ctx.putImageData(id,rx0,ry0);
+    }
+
+    /* ── 2. PREUS PRINCIPALS ── */
+    ctx.textBaseline='alphabetic';
+    ctx.font=`${fs}px Arial,Helvetica,sans-serif`;
+
+    for(const [bxR, byB, origVal, bxL] of PRICES){
+      const xR=Math.round(bxR*sx), yB=Math.round(byB*sy), xL=Math.round(bxL*sx);
+      const newVal=origVal*(1+margin);
+      const newText=fmt(newVal);
+      const nw=ctx.measureText(newText).width;
+      const xNew=xR-nw;
+      // Cobertura blanc exacta
+      ctx.fillStyle='#ffffff';
+      ctx.fillRect(xL-1, yB-fs-3, xR-xL+4, fs+5);
+      // Nou preu
+      ctx.fillStyle=TEXT;
+      ctx.fillText(newText, xNew, yB);
+    }
+
+    /* ── 3. ESPECIALS DEL DIA ── */
+    ctx.font=`${fs}px Arial,Helvetica,sans-serif`;
+    const xREsp=Math.round(ESP_X_RIGHT*sx);
+
+    for(const [byB, origVal, byT, byBot, bg] of ESPECIALS){
+      const yB=Math.round(byB*sy);
+      const yT=Math.round(byT*sy), yBot=Math.round(byBot*sy);
+      const newVal=origVal*(1+margin);
+      const newText=fmt(newVal);
+      const nw=ctx.measureText(newText).width;
+      const xNew=xREsp-nw;
+      // Rectangle del color exacte de la fila
+      ctx.fillStyle=bg;
+      ctx.fillRect(xNew-3, yT, xREsp+3, yBot-yT);
+      // Nou preu
+      ctx.fillStyle=ESP;
+      ctx.fillText(newText, xNew, yB);
+    }
+
+    /* ── Mostra ── */
+    cv.style.maxWidth='100%'; cv.style.display='block';
+    rb.innerHTML=''; rb.appendChild(cv);
+    const url=cv.toDataURL('image/png');
+    dl.href=url; dl.download='llotja-preus.png'; dl.className='bd v';
+    setStatus(`✓ ${PRICES.length+ESPECIALS.length} preus actualitzats amb +${sl.value}%.`,'ok');
+    pb.disabled=false;
+  };
+
+  img.onerror=()=>{ setStatus('Error en carregar la imatge.','e'); pb.disabled=false; };
+  img.src=imgData;
+};
+</script>
+</body>
+</html>
